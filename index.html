@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- data-app-url: the app's address. While it is empty, the buttons say "Opening soon". -->
+<html lang="en" data-app-url="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kharchu-Veccha: your money across the US and India</title>
+<meta name="description" content="Kharchu-Veccha is a private money tracker for families with a life in both the US and India. Dollars and rupees side by side, shared only with people you invite, encrypted before it leaves your device.">
+<!-- Remove this line when the page is opened to the public. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d2026" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f8f7" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Kharchu-Veccha">
+<meta property="og:description" content="Your money across the US and India, in one private place.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Served from here, not a font service, so no visitor's address goes to a third party. -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f8f7; --glow-a: #d5efe8; --glow-b: #fde6dc; --surface: #fff; --ink: #12302f; --muted: #4a6462; --line: #d9e6e3;
+    --brand: #0b6b78; --brand-2: #228067; --on-brand: #fff; --brand-soft: #dcefec; --coral: #b8472a;
+    --shadow: 0 1px 2px #12302f0d, 0 24px 60px -28px #12302f59;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0d2026; --glow-a: #12404466; --glow-b: #5a332b4d; --surface: #15303a; --ink: #e8f4f1; --muted: #9dbab7; --line: #26454e;
+    --brand: #63d0bf; --brand-2: #8fe0b4; --on-brand: #0a2a2c; --brand-soft: #1d454b; --coral: #ffa285;
+    --shadow: 0 24px 60px -24px #000c;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    font: 400 1.0625rem/1.6 'Figtree Variable', system-ui, sans-serif; color: var(--ink); background: var(--bg);
+    background-image: radial-gradient(60rem 40rem at 0 0, var(--glow-a), transparent), radial-gradient(50rem 40rem at 100% 40rem, var(--glow-b), transparent);
+    background-repeat: no-repeat;
+  }
+  h1, h2, h3, .mark { font-family: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+  h3 { font-size: 1.2rem; }
+  p { text-wrap: pretty; }
+  a { color: var(--brand); }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+  .muted { color: var(--muted); }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+  .topbar { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .65rem; }
+  .mark { display: flex; align-items: center; gap: .6rem; font-weight: 750; font-size: 1.1rem; white-space: nowrap; }
+  .actions { display: flex; align-items: center; gap: .6rem; }
+  .btn { white-space: nowrap; display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.4rem; border-radius: 99px; font-weight: 650; text-decoration: none; background: var(--brand-soft); color: var(--ink); }
+  .btn.enter { background: linear-gradient(110deg, var(--brand), var(--brand-2)); color: var(--on-brand); }
+  .btn.enter:not([href]) { background: none; border: 1px dashed var(--muted); color: var(--muted); cursor: default; }
+  .round { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .round svg { width: 1.15rem; height: 1.15rem; }
+  [hidden] { display: none !important; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+  .hero h1 { font-size: clamp(2.5rem, 5.4vw, 4rem); font-weight: 780; }
+  .say { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .65rem; margin: .9rem 0 1.3rem; color: var(--muted); font-weight: 550; }
+  .say .round { width: 2.25rem; height: 2.25rem; }
+  .lead { font-size: 1.22rem; line-height: 1.5; }
+  .row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .views { position: relative; padding: 0 0 2.5rem 2rem; }
+  .views img { border-radius: 1rem; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .views .phone { position: absolute; left: 0; bottom: 0; width: 27%; border-radius: 1.1rem; }
+  :root[data-theme="dark"] .light, :root:not([data-theme="dark"]) .dark { display: none; }
+
+  section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .intro { max-width: 40rem; margin-top: .8rem; }
+  .today { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 6vw, 5rem); margin-top: 2rem; padding: 0; list-style: none; }
+  .today li { padding: 1.35rem 0; border-top: 1px solid var(--line); }
+  .today p { margin-top: .4rem; color: var(--muted); }
+
+  .privacy { background: var(--surface); border-block: 1px solid var(--line); }
+  .table { width: 100%; margin-top: 2rem; border-collapse: collapse; text-align: left; }
+  .table th, .table td { padding: .95rem 1rem .95rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .table thead th { border: 0; padding-top: 0; color: var(--muted); font-size: .95rem; font-weight: 600; }
+  .table tbody th { font-weight: 550; }
+  .table td { width: 30%; font-weight: 650; }
+  .no { color: var(--brand); } .yes { color: var(--coral); }
+  .note { max-width: 44rem; margin-top: 1.5rem; }
+
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 6vw, 5rem); }
+  .cols ul, .cols ol { margin-top: 1.1rem; padding-left: 1.3rem; }
+  .cols li { padding: .3rem 0 .3rem .3rem; } .cols li::marker { color: var(--brand); font-weight: 700; }
+  footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: .95rem; }
+
+  @media (max-width: 52rem) {
+    .hero, .cols, .today { grid-template-columns: minmax(0, 1fr); }
+    .views { padding-left: 1rem; }
+  }
+  @media (max-width: 30rem) {
+    /* The same button is just below, so the narrow bar keeps only the name and theme switch. */
+    .topbar .btn { display: none; }
+    /* The wide screenshot is unreadable this small, so phones show the phone one. */
+    .views { padding: 0; } .views .desk { display: none; } .views .phone { position: static; width: min(17rem, 80%); margin-inline: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<script>
+  // Runs before the page is drawn, so the wrong theme never flashes. The key is shared with the sibling pages.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('apps-theme'); } catch (e) { /* storage blocked: follow the device */ }
+    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="mark"><img src="logo.svg" alt="" width="34" height="34"> Kharchu-Veccha</div>
+  <div class="actions">
+    <button class="round" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <a class="btn enter">Opening soon</a>
+  </div>
+</div></div>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Kharchu-Veccha</h1>
+      <p class="say"><span lang="kn">ಖರ್ಚು-ವೆಚ್ಚ</span><span>KHAR-chu VECH-cha</span>
+        <button class="round" id="say" type="button" hidden aria-label="Hear how to say Kharchu-Veccha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/></svg></button></p>
+      <p class="lead">Your money across the US and India, in one private place. The name is Kannada for spending and expenses.</p>
+      <div class="row"><a class="btn enter">Opening soon</a><a class="btn" href="#privacy">What we can and can't see</a></div>
+    </div>
+    <div class="views">
+      <img class="desk light" src="shots/desk-light.png" width="1100" height="760" alt="The app on a laptop: one month of income and spending, in dollars and rupees.">
+      <img class="desk dark" src="shots/desk-dark.png" width="1100" height="760" alt="The app on a laptop: one month of income and spending, in dollars and rupees.">
+      <img class="phone light" src="shots/phone-light.png" width="390" height="800" alt="The same month on a phone.">
+      <img class="phone dark" src="shots/phone-dark.png" width="390" height="800" alt="The same month on a phone.">
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2>One picture of a life in two countries</h2>
+    <ul class="today">
+      <li><h3>Dollars and rupees, side by side</h3><p>Rent here, medicines for parents there. Each month shows what came in and went out in both currencies.</p></li>
+      <li><h3>Share with the people you choose</h3><p>Keep a private space, and open others for a couple or the family. Nobody joins without accepting an invitation, and you decide who can add and who can only look.</p></li>
+      <li><h3>On every device, even offline</h3><p>Phone, tablet or laptop, in the browser. Add an expense with no signal and it syncs when you're back. If two people change the same entry, you're asked which one to keep.</p></li>
+      <li><h3>A record of who did what</h3><p>Every change in a space is listed with who made it and when, and that list can't be edited.</p></li>
+    </ul>
+  </section>
+
+  <section class="privacy" id="privacy"><div class="wrap">
+    <h2>What we can and can't see</h2>
+    <p class="intro muted">Your entries are encrypted on your device with a passphrase only you know. The people who run the app can't open them.</p>
+    <table class="table">
+      <thead><tr><th scope="col">Information</th><th scope="col">Can we read it?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Amounts, notes, categories and names</th><td class="no">No</td></tr>
+        <tr><th scope="row">Your passphrase and recovery key</th><td class="no">No</td></tr>
+        <tr><th scope="row">Your email address, and who you share a space with</th><td class="yes">Yes</td></tr>
+        <tr><th scope="row">When something was added or changed, and which month it belongs to</th><td class="yes">Yes</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><b>Keep your recovery key safe.</b> If you lose both your passphrase and your recovery key, nobody can get your entries back, including us.</p>
+    <p class="note muted">Kharchu-Veccha never links to a bank account and never asks for a bank login. It has no ads and no tracking.</p>
+  </div></section>
+
+  <section class="wrap cols">
+    <div>
+      <h2>Getting started</h2>
+      <ol>
+        <li>Create an account with your email or Google.</li>
+        <li>Choose a passphrase and save your recovery key.</li>
+        <li>Add your first expense.</li>
+      </ol>
+      <p class="note muted">Shared spaces are switched on by request, from Settings in the app.</p>
+      <div class="row"><a class="btn enter">Opening soon</a></div>
+    </div>
+    <div>
+      <h2>Coming next</h2>
+      <ul>
+        <li>Your own categories, and importing from CSV or Excel</li>
+        <li>Charts and trends, with exchange rates you set yourself</li>
+        <li>Loans, class fees and insurance premiums</li>
+        <li>Savings goals and forecasts</li>
+      </ul>
+      <p class="note muted">These are planned and not in the app yet.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Questions? <a href="mailto:support.ythr@gmail.com">support.ythr@gmail.com</a></p>
+  <p>© 2026 yoggit · <a href="license.html">Licence</a> · Screenshots show made-up entries.</p>
+</div></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, url = root.dataset.appUrl;
+    if (url) document.querySelectorAll('.enter').forEach(function (a) { a.href = url; a.textContent = 'Open the app'; });
+
+    document.getElementById('theme').addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('apps-theme', root.dataset.theme); } catch (e) { /* storage blocked: lasts for this visit */ }
+    });
+
+    // Speaks only with a Kannada or Indian English voice. Others get the name wrong, so the button stays hidden.
+    var say = document.getElementById('say'), synth = window.speechSynthesis;
+    if (!synth) return;
+    function voice(lang) { return synth.getVoices().find(function (v) { return v.lang.replace('_', '-').indexOf(lang) === 0; }); }
+    function sync() { say.hidden = !(voice('kn') || voice('en-IN')); }
+    sync();
+    if (synth.addEventListener) synth.addEventListener('voiceschanged', sync);
+    say.addEventListener('click', function () {
+      var kn = voice('kn'), u = new SpeechSynthesisUtterance(kn ? 'ಖರ್ಚು ವೆಚ್ಚ' : 'kharchu vechcha');
+      u.voice = kn || voice('en-IN'); u.lang = u.voice.lang; u.rate = .85;
+      synth.cancel(); synth.speak(u);
+    });
+  })();
+</script>
+</body>
+</html>
