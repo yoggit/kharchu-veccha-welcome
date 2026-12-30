@@ -7,9 +7,9 @@ One static `index.html`: no build step, no dependencies, no tracking.
 
 ## To open it
 
-1. Set `data-app-url` on the `<html>` tag in `index.html` to the app's address. Every "Opening soon" button then becomes a link.
+1. Agree the prices in the "Simple prices" section, or remove it.
 2. Remove the `noindex` line in the `<head>`.
-3. Move anything under "Coming next" that has shipped, and refresh `shots/` if the app looks different.
+3. If the app looks different, take the pictures again: see `tests/e2e/welcomeShots.spec.ts` in the app's repo.
 4. Switch on GitHub Pages (branch `main`, root). From then on, a push to `main` is the deploy.
 5. Add the card to the apps hub.
 
@@ -17,5 +17,5 @@ One static `index.html`: no build step, no dependencies, no tracking.
 
 - The theme key is `apps-theme`, shared with the sibling pages on the same origin.
 - Colours and fonts come from the app itself.
-- Only claim what the app does today. Everything else belongs under "Coming next".
+- Only claim what the app does today.
 - Screenshots use made-up data only.
